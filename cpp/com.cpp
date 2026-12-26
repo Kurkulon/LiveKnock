@@ -656,6 +656,54 @@ extern "C" void COM_root_sub_21564()
                  
 extern "C" void MUT2B_800Hz_root()
 {
+	if (HIGHBAUDFLAG_FFFF93D8 & 1)
+	{
+		if ((mutorobd_FFFF8E08 & 0x1FF) == 0)
+		{
+			MUT2B_800Hz_sub_85E0(0);
+		};
+
+		if (recieve_buffer_1_2 & 1)
+		{
+			if (recieve_buffer_1_2 & 4)
+			{
+				COM_sub_86BC(0, 1);
+			}
+			else if (recieve_buffer_1_2 & 8)
+			{
+				COM_sub_86BC(0, 2);
+			}
+			else if (recieve_buffer_1_2 & 16)
+			{
+				MUT2B_800Hz_sub_87CC(0);
+			};
+		};
+	};
+
+	if (HIGHBAUDFLAG_FFFF93D8 & 2)
+	{
+		if (ZRO(wMUTD1_BitMap_FAA, FAA_3_IMMO))
+		{
+			MUT2B_800Hz_sub_85E0(1);
+		};
+
+		if (word_FFFF9A5E & 1)
+		{
+			if (word_FFFF9A5E & 4)
+			{
+				COM_sub_86BC(1, 1);
+			}
+			else if (word_FFFF9A5E & 8)
+			{
+				COM_sub_86BC(1, 2);
+			}
+			else if (word_FFFF9A5E & 16)
+			{
+				MUT2B_800Hz_sub_87CC(1);
+			};
+		};
+
+	};
 
 }
 
